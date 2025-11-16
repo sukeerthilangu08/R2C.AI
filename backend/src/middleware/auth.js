@@ -1,7 +1,23 @@
-// This is a placeholder for the auth middleware.
-// We will implement the actual JWT verification later.
+const jwt = require('jsonwebtoken');
+const dotenv = require('dotenv');
+
+dotenv.config();
+
 module.exports = function (req, res, next) {
-  // For testing, we'll add a dummy user to the request object.
-  req.user = { id: '60d21b4667d0d8992e610c85' }; // Replace with a valid user ID from your DB
-  next();
+  // Get token from header
+  const token = req.header('x-auth-token');
+
+  // Check if not token
+  if (!token) {
+    return res.status(401).json({ msg: 'No token, authorization denied' });
+  }
+
+  // Verify token
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded.user;
+    next();
+  } catch (err) {
+    res.status(401).json({ msg: 'Token is not valid' });
+  }
 };
