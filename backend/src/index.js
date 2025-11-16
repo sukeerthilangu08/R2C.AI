@@ -2,6 +2,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const bodyParser = require('body-parser');
+const cors = require('cors');
 
 dotenv.config();
 
@@ -11,6 +12,7 @@ connectDB();
 const app = express();
 
 // Middleware
+app.use(cors());
 app.use(bodyParser.json());
 
 app.get('/', (req, res) => {
