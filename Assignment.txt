@@ -1,0 +1,108 @@
+ TASK OVERVIEW
+
+Build a simple Notes Application with the following components:
+
+PART 1 — Backend (Node.js + Express)
+
+Create a REST API with:
+
+POST /notes – Create a note
+
+GET /notes – Get all notes
+
+DELETE /notes/:id – Delete a note
+
+Requirements:
+
+Use Express.js
+
+Store data in MongoDB Atlas (preferred) or a JSON file
+
+Implement proper error handling & modular folder structure
+
+PART 2 — Authentication (JWT Required)
+
+Implement User Signup & Login
+
+Protect all /notes routes using JWT authentication
+
+Only authenticated users should be able to create/get/delete notes
+
+PART 3 — Environment Variables (.env)
+
+Use a .env file to configure:
+
+MongoDB connection URL
+
+JWT secret key
+
+Port
+
+Do not hardcode sensitive values.
+
+PART 4 — Unit Test (Jest)
+
+Write one simple unit test using Jest for any route or function (e.g., note creation or auth utility).
+
+PART 5 — Dockerization
+
+Dockerize your backend by providing:
+
+A working Dockerfile
+
+A docker-compose.yml (optional, bonus if included)
+
+PART 6 — Frontend (HTML + JS or React)
+
+Create a simple UI that allows:
+
+Logging in / signing up
+
+Adding a note
+
+Viewing all notes
+
+Deleting notes
+
+You can use plain HTML/CSS/JS or React.
+
+PART 7 — Deployment
+
+Deploy both components:
+
+Backend:
+
+Render / Railway / Vercel Node server / Cyclic / Heroku
+
+Frontend:
+
+Netlify / Vercel / GitHub Pages
+
+SUBMISSION REQUIREMENTS
+
+Please submit all of the following:
+
+GitHub Repository Link
+
+Live Backend API URL
+
+Live Frontend URL
+
+A clear README.md containing:
+
+Setup steps
+
+Running backend locally
+
+How to run the Docker container
+
+Authentication workflow
+
+Tech stack used
+
+Testing instructions (Jest)
+
+Deployment process
+
+Challenges faced (optional)
+
